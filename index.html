@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anteprima Telefono — gymBro</title>
+    <style>
+      :root {
+        /* Colori del tema light di gymBro (src/styles.css) */
+        --background: #fcfcfc; /* oklch(0.99 0 0) */
+        --foreground: #212121; /* oklch(0.13 0 0) — bordo telefono */
+        --muted-top: #f6f6f6; /* --muted/40 (gradiente) */
+        --muted-bottom: #fbfbfb; /* --muted/10 (gradiente) */
+        --border: oklch(0.92 0 0);
+        --card: #ffffff;
+        --muted-foreground: #737373;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem 4rem;
+        gap: 2rem;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin: 0;
+        text-align: center;
+      }
+
+      p.sub {
+        margin: -1rem 0 0;
+        color: var(--muted-foreground);
+        font-size: 0.875rem;
+        text-align: center;
+        max-width: 32rem;
+      }
+
+      /* ---- Card identica alla landing page ---- */
+      .card {
+        width: 100%;
+        max-width: 22rem;
+        overflow: hidden;
+        border-radius: 1.5rem; /* rounded-3xl */
+        border: 1px solid var(--border);
+        background: var(--card);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .phone-stage {
+        position: relative;
+        /* bg-gradient-to-b from-muted/40 to-muted/10 */
+        background: linear-gradient(
+          to bottom,
+          var(--muted-top),
+          var(--muted-bottom)
+        );
+        padding: 1.5rem; /* p-6 su desktop, p-4 su mobile */
+      }
+      @media (max-width: 640px) {
+        .phone-stage {
+          padding: 1rem; /* p-4 */
+        }
+      }
+
+      .phone {
+        margin: 0 auto;
+        max-width: 260px;
+        overflow: hidden;
+        border-radius: 2rem; /* rounded-[2rem] */
+        border: 6px solid var(--foreground); /* border-[6px] border-foreground/90 */
+        background: var(--background);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25),
+          0 8px 10px -6px rgba(0, 0, 0, 0.2); /* shadow-xl */
+      }
+
+      .phone img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 19; /* aspect-[9/19] */
+        object-fit: cover; /* object-cover */
+      }
+
+      .card-body {
+        padding: 1.5rem; /* p-6 */
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .card-body h3 {
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .card-body p {
+        margin: 0;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--muted-foreground);
+      }
+
+      /* ---- Controlli ---- */
+      .controls {
+        width: 100%;
+        max-width: 22rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .row {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      label {
+        font-size: 0.8rem;
+        color: var(--muted-foreground);
+      }
+      input[type="file"] {
+        font-size: 0.8rem;
+        width: 100%;
+      }
+      input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        padding: 0.4rem 0.6rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        font-size: 0.85rem;
+      }
+      button {
+        padding: 0.4rem 0.8rem;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--card);
+        font-size: 0.8rem;
+        cursor: pointer;
+      }
+      button:hover {
+        background: var(--muted-top);
+      }
+      .thumbs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .thumbs button {
+        padding: 0;
+        width: 3rem;
+        height: 3rem;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        border: 2px solid transparent;
+      }
+      .thumbs button.active {
+        border-color: var(--foreground);
+      }
+      .thumbs img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Anteprima Telefono — gymBro</h1>
+    <p class="sub">
+      Stesso identico stile della landing page: card con bordo, sfondo gradiente,
+      telefono con cornice da 6px e angoli arrotondati. Carica la tua immagine o
+      scegline una delle già pronte.
+    </p>
+
+    <div class="controls">
+      <div class="row">
+        <input type="file" id="file" accept="image/*" />
+      </div>
+      <div class="row">
+        <input type="text" id="title" placeholder="Titolo" value="La tua settimana in un colpo d'occhio" />
+      </div>
+      <div class="row">
+        <input
+          type="text"
+          id="desc"
+          placeholder="Descrizione"
+          value="Dashboard con streak, obiettivo settimanale e giorni allenati. La costanza diventa un gioco."
+        />
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="card">
+      <div class="phone-stage">
+        <div class="phone">
+          <img id="shot" src="" alt="Anteprima" />
+        </div>
+      </div>
+      <div class="card-body">
+        <h3 id="out-title"></h3>
+        <p id="out-desc"></p>
+      </div>
+    </div>
+
+    <script>
+      const DEMO = [
+        { src: "home.webp", title: "La tua settimana in un colpo d'occhio", desc: "Dashboard con streak, obiettivo settimanale e giorni allenati. La costanza diventa un gioco." },
+        { src: "scheda1.webp", title: "Schede in pochi tap", desc: "Pochi clic per creare, avviabile in qualsiasi momento, con un grande catalogo di esercizi pronti." },
+        { src: "schede.webp", title: "Tutte le tue schede", desc: "Organizza i tuoi allenamenti e ritrovali sempre, ovunque tu sia." },
+        { src: "storico.webp", title: "Lo storico che motiva", desc: "Rivedi i progressi e i carichi sollevati nel tempo." },
+        { src: "cerchie.webp", title: "Le tue cerchie", desc: "Allenati in compagnia e sfidati con gli amici." },
+        { src: "cerchia.webp", title: "Dentro la cerchia", desc: "Classifiche e attività condivise per restare costanti." },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const img = $("shot");
+      const outTitle = $("out-title");
+      const outDesc = $("out-desc");
+      const titleInput = $("title");
+      const descInput = $("desc");
+
+      function render() {
+        outTitle.textContent = titleInput.value;
+        outDesc.textContent = descInput.value;
+      }
+
+      function setImage(src) {
+        img.src = src;
+      }
+
+      // Thumbnails delle immagini demo (servite dalla stessa cartella)
+      const thumbs = $("thumbs");
+      DEMO.forEach((d, i) => {
+        const b = document.createElement("button");
+        b.title = d.title;
+        b.innerHTML = `<img src="${d.src}" alt="">`;
+        b.onclick = () => {
+          setImage(d.src);
+          titleInput.value = d.title;
+          descInput.value = d.desc;
+          render();
+          [...thumbs.children].forEach((c) => c.classList.remove("active"));
+          b.classList.add("active");
+        };
+        if (i === 0) b.classList.add("active");
+        thumbs.appendChild(b);
+      });
+
+      // Caricamento immagine dal disco
+      $("file").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const url = URL.createObjectURL(f);
+        setImage(url);
+        [...thumbs.children].forEach((c) => c.classList.remove("active"));
+      });
+
+      titleInput.addEventListener("input", render);
+      descInput.addEventListener("input", render);
+
+      // Default
+      setImage(DEMO[0].src);
+      render();
+    </script>
+  </body>
+</html>
