@@ -200,33 +200,37 @@
 
       // Scarica l'immagine incorniciata come PNG trasparente (via canvas)
       $("download").addEventListener("click", () => {
-        const scale = 4; // risoluzione export
-        const screenW = 520;
-        const screenH = 1117;
-        const bezel = 6 * scale;
-        const radius = 36 * scale;
-        const W = screenW + bezel * 2;
-        const H = screenH + bezel * 2;
+        // Dimensioni reali = risoluzione naturale dell'immagine sorgente.
+        const loader = new Image();
+        loader.crossOrigin = "anonymous";
 
-        const canvas = document.createElement("canvas");
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext("2d");
+        loader.onload = () => {
+          const screenW = loader.naturalWidth;
+          const screenH = loader.naturalHeight;
+          // Bordo e raggio proporzionali alle dimensioni reali.
+          const bezel = Math.round(screenW * (6 / 520));
+          const radius = Math.round(screenW * (36 / 520));
+          const W = screenW + bezel * 2;
+          const H = screenH + bezel * 2;
 
-        // Sfondo trasparente
-        ctx.clearRect(0, 0, W, H);
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
 
-        const draw = (image) => {
+          // Sfondo trasparente
+          ctx.clearRect(0, 0, W, H);
+
           // Bezel (bordo) arrotondato
           ctx.fillStyle = "#212121";
           roundRect(ctx, 0, 0, W, H, radius + bezel);
           ctx.fill();
 
-          // Ritaglia l'immagine 9:19 con cover, dentro il bezel
+          // Ritaglia l'immagine con cover, dentro il bezel
           ctx.save();
           roundRect(ctx, bezel, bezel, screenW, screenH, radius);
           ctx.clip();
-          drawCover(ctx, image, bezel, bezel, screenW, screenH);
+          drawCover(ctx, loader, bezel, bezel, screenW, screenH);
           ctx.restore();
 
           canvas.toBlob((blob) => {
@@ -238,9 +242,6 @@
           }, "image/png");
         };
 
-        const loader = new Image();
-        loader.crossOrigin = "anonymous";
-        loader.onload = () => draw(loader);
         loader.onerror = () => alert("Impossibile caricare l'immagine.");
         loader.src = img.src;
       });
