@@ -120,7 +120,8 @@
         width: 100%;
       }
       .phone {
-        max-width: 260px;
+        width: 260px;
+        max-width: 100%;
         overflow: hidden;
         border-radius: 2rem; /* rounded-[2rem] */
         border: 6px solid var(--foreground); /* border-[6px] border-foreground/90 */
@@ -145,58 +146,69 @@
 
       /* ---- Dashboard Rank (poster IG 4:5) ---- */
       #poster {
-        width: 1080px;
-        max-width: 100%;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 9 / 19;
         background: linear-gradient(180deg, #fcfcfc 0%, #f0f0f0 100%);
-        border-radius: 1.5rem;
-        padding: clamp(1.5rem, 4cqw, 3.5rem);
+        padding: clamp(1rem, 6cqw, 2rem) clamp(0.75rem, 5cqw, 1.5rem)
+          clamp(1.5rem, 8cqw, 2.5rem);
         container-type: inline-size;
         display: flex;
         flex-direction: column;
-        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        justify-content: space-between;
+      }
+      /* Home indicator (lineetta grigia in basso) */
+      #poster::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: clamp(0.4rem, 2.5cqw, 0.9rem);
+        transform: translateX(-50%);
+        width: 34%;
+        height: clamp(3px, 1.2cqw, 5px);
+        border-radius: 999px;
+        background: #212121;
       }
       .brand {
         text-align: center;
       }
       .brand .logo {
-        font-size: clamp(2rem, 6.5cqw, 4.3rem);
+        font-size: clamp(1.6rem, 11cqw, 3rem);
         font-weight: 800;
         letter-spacing: -0.03em;
         margin: 0;
-      }
-      .brand .logo span {
-        color: var(--muted-foreground);
+        color: #736efd;
       }
       .brand .rank-title {
-        font-size: clamp(1.1rem, 3.6cqw, 2.4rem);
+        font-size: clamp(1.1rem, 7cqw, 2rem);
         font-weight: 800;
-        letter-spacing: 0.05em;
-        margin: 0.4rem 0 0;
-      }
-      .brand .tagline {
-        font-size: clamp(0.75rem, 2.2cqw, 1.4rem);
-        color: var(--muted-foreground);
-        margin: 0.3rem 0 0;
-        font-weight: 500;
+        letter-spacing: 0.04em;
+        margin: 0.2rem 0 0;
+        color: #212121;
       }
       .rank-grid {
+        flex: 1;
+        min-height: 0;
         display: grid;
+        grid-template-rows: repeat(6, 1fr);
         grid-template-columns: 1fr;
-        gap: clamp(0.5rem, 1.6cqw, 1rem);
-        padding: clamp(1rem, 3cqw, 2rem) 0;
+        gap: clamp(0.4rem, 2cqw, 0.8rem);
+        padding: clamp(0.8rem, 3cqw, 1.5rem) 0;
       }
       .rank {
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 1.1rem;
-        padding: clamp(0.7rem, 2.4cqw, 1.4rem);
+        border-radius: 0.9rem;
+        padding: clamp(0.4rem, 2cqw, 0.9rem) clamp(0.6rem, 3cqw, 1.2rem);
         display: flex;
         align-items: center;
-        gap: clamp(0.6rem, 2cqw, 1.2rem);
+        gap: clamp(0.5rem, 3cqw, 1rem);
+        min-height: 0;
+        overflow: hidden;
       }
       .rank img {
-        width: clamp(3rem, 9cqw, 5.5rem);
-        height: clamp(3rem, 9cqw, 5.5rem);
+        width: clamp(2rem, 12cqw, 3.5rem);
+        height: clamp(2rem, 12cqw, 3.5rem);
         object-fit: contain;
         flex-shrink: 0;
       }
@@ -262,14 +274,16 @@
       </div>
     </div>
 
-    <div id="poster">
-      <div class="brand">
-        <h2 class="logo" style="margin: 0">gym<span>Bro</span></h2>
-        <p class="rank-title">RANKS</p>
-        <p class="tagline">Consistency becomes a game</p>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div id="poster">
+          <div class="brand">
+            <h2 class="logo">GymBro</h2>
+            <p class="rank-title">Ranks</p>
+          </div>
+          <div class="rank-grid" id="rank-grid"></div>
+        </div>
       </div>
-      <div class="rank-grid" id="rank-grid"></div>
-      <p class="foot">Train. Rank up. Become a legend.</p>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
