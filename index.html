@@ -147,7 +147,6 @@
       #poster {
         width: 1080px;
         max-width: 100%;
-        aspect-ratio: 4 / 5;
         background: linear-gradient(180deg, #fcfcfc 0%, #f0f0f0 100%);
         border-radius: 1.5rem;
         padding: clamp(1.5rem, 4cqw, 3.5rem);
@@ -155,7 +154,6 @@
         display: flex;
         flex-direction: column;
         box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-        overflow: hidden;
       }
       .brand {
         text-align: center;
@@ -182,8 +180,6 @@
         font-weight: 500;
       }
       .rank-grid {
-        margin-top: auto;
-        margin-bottom: auto;
         display: grid;
         grid-template-columns: 1fr;
         gap: clamp(0.5rem, 1.6cqw, 1rem);
@@ -252,39 +248,39 @@
       </div>
     </div>
 
-    <!-- ─────────── Sezione 2: Dashboard Rank ─────────── -->
+    <!-- ─────────── Section 2: Rank Dashboard ─────────── -->
     <hr class="section-divider" />
-    <h1>Dashboard Rank</h1>
+    <h1>Rank Dashboard</h1>
     <p class="sub">
-      La vetrina dei rank di gymBro, pronta per uno screenshot da condividere sui
-      social. Scaricala come PNG in formato 4:5.
+      The gymBro rank showcase, ready for a screenshot to share on social media.
+      Download it as a PNG.
     </p>
 
     <div class="controls">
       <div class="row">
-        <button class="primary" id="download-ranks">Scarica PNG</button>
+        <button class="primary" id="download-ranks">Download PNG</button>
       </div>
     </div>
 
     <div id="poster">
       <div class="brand">
         <h2 class="logo" style="margin: 0">gym<span>Bro</span></h2>
-        <p class="rank-title">I RANK</p>
-        <p class="tagline">La costanza diventa un gioco</p>
+        <p class="rank-title">RANKS</p>
+        <p class="tagline">Consistency becomes a game</p>
       </div>
       <div class="rank-grid" id="rank-grid"></div>
-      <p class="foot">Allena. Sali di rank. Diventa una leggenda.</p>
+      <p class="foot">Train. Rank up. Become a legend.</p>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
     <script>
       const RANK_TIERS = [
-        { file: "ranks/recluta.webp", name: "Recluta", req: "0" },
-        { file: "ranks/atleta.webp", name: "Atleta", req: "10" },
-        { file: "ranks/guerriero.webp", name: "Guerriero", req: "25" },
-        { file: "ranks/campione.webp", name: "Campione", req: "50" },
-        { file: "ranks/maestro.webp", name: "Maestro", req: "100" },
-        { file: "ranks/leggenda.webp", name: "Leggenda", req: "200" },
+        { file: "ranks/recluta.webp", name: "Recruit", req: "0" },
+        { file: "ranks/atleta.webp", name: "Athlete", req: "10" },
+        { file: "ranks/guerriero.webp", name: "Warrior", req: "25" },
+        { file: "ranks/campione.webp", name: "Champion", req: "50" },
+        { file: "ranks/maestro.webp", name: "Master", req: "100" },
+        { file: "ranks/leggenda.webp", name: "Legend", req: "200" },
       ];
       const rankGrid = document.getElementById("rank-grid");
       rankGrid.innerHTML = RANK_TIERS.map(
@@ -293,7 +289,7 @@
           <img src="${tier.file}" alt="${tier.name}" />
           <div class="info">
             <div class="name">${tier.name}</div>
-            <div class="req"><span class="num">${tier.req}</span> allenamenti</div>
+            <div class="req"><span class="num">${tier.req}</span> workouts</div>
           </div>
         </div>`,
       ).join("");
