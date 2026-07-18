@@ -133,6 +133,100 @@
         aspect-ratio: 9 / 19; /* aspect-[9/19] */
         object-fit: cover; /* object-cover */
       }
+
+      /* ---- Separatore sezione ---- */
+      .section-divider {
+        width: 100%;
+        max-width: 22rem;
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2rem 0 0.5rem;
+      }
+
+      /* ---- Dashboard Rank (poster IG 4:5) ---- */
+      #poster {
+        width: 1080px;
+        max-width: 100%;
+        aspect-ratio: 4 / 5;
+        background: linear-gradient(180deg, #fcfcfc 0%, #f0f0f0 100%);
+        border-radius: 1.5rem;
+        padding: clamp(1.5rem, 4cqw, 3.5rem);
+        container-type: inline-size;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+      .brand {
+        text-align: center;
+      }
+      .brand .logo {
+        font-size: clamp(2rem, 6.5cqw, 4.3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin: 0;
+      }
+      .brand .logo span {
+        color: var(--muted-foreground);
+      }
+      .brand .rank-title {
+        font-size: clamp(1.1rem, 3.6cqw, 2.4rem);
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        margin: 0.4rem 0 0;
+      }
+      .brand .tagline {
+        font-size: clamp(0.75rem, 2.2cqw, 1.4rem);
+        color: var(--muted-foreground);
+        margin: 0.3rem 0 0;
+        font-weight: 500;
+      }
+      .rank-grid {
+        margin-top: auto;
+        margin-bottom: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: clamp(0.5rem, 1.6cqw, 1rem);
+        padding: clamp(1rem, 3cqw, 2rem) 0;
+      }
+      .rank {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 1.1rem;
+        padding: clamp(0.7rem, 2.4cqw, 1.4rem);
+        display: flex;
+        align-items: center;
+        gap: clamp(0.6rem, 2cqw, 1.2rem);
+      }
+      .rank img {
+        width: clamp(3rem, 9cqw, 5.5rem);
+        height: clamp(3rem, 9cqw, 5.5rem);
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      .rank .info {
+        min-width: 0;
+      }
+      .rank .name {
+        font-size: clamp(1rem, 3.4cqw, 2.1rem);
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+      .rank .req {
+        font-size: clamp(0.72rem, 2.2cqw, 1.35rem);
+        color: var(--muted-foreground);
+        font-weight: 600;
+        margin-top: 0.15rem;
+      }
+      .rank .num {
+        color: var(--foreground);
+      }
+      .foot {
+        text-align: center;
+        font-size: clamp(0.65rem, 1.9cqw, 1.15rem);
+        color: var(--muted-foreground);
+        font-weight: 600;
+      }
     </style>
   </head>
   <body>
@@ -157,6 +251,67 @@
         <img id="shot" src="" alt="Anteprima" />
       </div>
     </div>
+
+    <!-- ─────────── Sezione 2: Dashboard Rank ─────────── -->
+    <hr class="section-divider" />
+    <h1>Dashboard Rank</h1>
+    <p class="sub">
+      La vetrina dei rank di gymBro, pronta per uno screenshot da condividere sui
+      social. Scaricala come PNG in formato 4:5.
+    </p>
+
+    <div class="controls">
+      <div class="row">
+        <button class="primary" id="download-ranks">Scarica PNG</button>
+      </div>
+    </div>
+
+    <div id="poster">
+      <div class="brand">
+        <h2 class="logo" style="margin: 0">gym<span>Bro</span></h2>
+        <p class="rank-title">I RANK</p>
+        <p class="tagline">La costanza diventa un gioco</p>
+      </div>
+      <div class="rank-grid" id="rank-grid"></div>
+      <p class="foot">Allena. Sali di rank. Diventa una leggenda.</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+    <script>
+      const RANK_TIERS = [
+        { file: "ranks/recluta.webp", name: "Recluta", req: "0" },
+        { file: "ranks/atleta.webp", name: "Atleta", req: "10" },
+        { file: "ranks/guerriero.webp", name: "Guerriero", req: "25" },
+        { file: "ranks/campione.webp", name: "Campione", req: "50" },
+        { file: "ranks/maestro.webp", name: "Maestro", req: "100" },
+        { file: "ranks/leggenda.webp", name: "Leggenda", req: "200" },
+      ];
+      const rankGrid = document.getElementById("rank-grid");
+      rankGrid.innerHTML = RANK_TIERS.map(
+        (tier) => `
+        <div class="rank">
+          <img src="${tier.file}" alt="${tier.name}" />
+          <div class="info">
+            <div class="name">${tier.name}</div>
+            <div class="req"><span class="num">${tier.req}</span> allenamenti</div>
+          </div>
+        </div>`,
+      ).join("");
+
+      document
+        .getElementById("download-ranks")
+        .addEventListener("click", async () => {
+          const node = document.getElementById("poster");
+          const dataUrl = await htmlToImage.toPng(node, {
+            pixelRatio: 1080 / node.offsetWidth,
+            cacheBust: true,
+          });
+          const a = document.createElement("a");
+          a.href = dataUrl;
+          a.download = "gymbro-ranks.png";
+          a.click();
+        });
+    </script>
 
     <script>
       const DEMO = [
